@@ -41,7 +41,7 @@ h1{margin:0;line-height:0}
 .screen{position:relative;aspect-ratio:16/9;align-self:start;width:100%;border:2px solid var(--gold);background:#000;overflow:hidden;display:block;text-decoration:none}
 .split{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--gold)}
 .cam{position:relative;background:radial-gradient(circle at 50% 38%,#2b241a 0,#0d0b09 70%);overflow:hidden}
-.cam img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cam img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
 .cam svg{position:absolute;inset:0;width:100%;height:100%}
 .cam .name{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.72);padding:4px 10px;font-weight:800;font-size:13px;letter-spacing:.03em;border-left:3px solid var(--gold)}
 .onair{position:absolute;top:12px;left:12px;display:flex;align-items:center;gap:8px;background:var(--red);color:#fff;font:800 13px Archivo,system-ui,sans-serif;letter-spacing:.08em;padding:5px 12px}
@@ -73,14 +73,15 @@ h3{font:900 clamp(24px,2.8vw,34px)/1.1 Cinzel,Georgia,serif;color:var(--gold2);m
 .seg li{padding:9px 0;border-top:1px solid var(--line);font-weight:600}
 .hosts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr);gap:clamp(16px,2.5vw,32px);align-items:stretch}
 .host{border:2px solid var(--line);background:var(--panel);display:flex;flex-direction:column}
-.host .ph{aspect-ratio:4/5;position:relative;background:radial-gradient(circle at 50% 35%,#2b241a 0,#0d0b09 72%);overflow:hidden}
-.host .ph svg,.host .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.host .ph{aspect-ratio:4/5;background-color:#0d0b09;position:relative;background:radial-gradient(circle at 50% 35%,#2b241a 0,#0d0b09 72%);overflow:hidden}
+.host .ph svg,.host .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
 .host div.t{padding:16px 18px}
 .host b{font:900 21px Cinzel,Georgia,serif;letter-spacing:.02em;text-transform:uppercase;display:block}
 .host span{color:var(--mute);font-size:15px}
 .ig{display:table;margin-top:10px;color:var(--gold);font-weight:800;text-decoration:none;border-bottom:1px solid currentColor}
 .ig:hover{color:var(--gold2)}
-.about{display:flex;flex-direction:column;justify-content:center;gap:16px}
+.about{display:flex;flex-direction:column;justify-content:flex-start;gap:16px}
+.duo{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 22%;border:2px solid var(--gold);display:block}
 .about p{margin:0;font-size:17px}
 .about .big{font:900 clamp(24px,2.6vw,32px)/1.15 Cinzel,Georgia,serif;text-transform:uppercase;color:var(--gold2)}
 footer{border-top:4px solid var(--gold)}
@@ -153,6 +154,7 @@ footer{border-top:4px solid var(--gold)}
     <div class="host"><div class="ph" id="ph1"></div><div class="t"><b>DJ Dreamer 524</b><span>Host. DJ, creator, runs the Tech Report.</span><a class="ig" href="https://www.instagram.com/djdreamer524/">@djdreamer524</a></div></div>
     <div class="host"><div class="ph" id="ph2"></div><div class="t"><b>Prince Hakeem</b><span>Host. Runs The Fashion Statement, sneakers and all.</span><a class="ig" href="https://www.instagram.com/phresh214/">@phresh214</a></div></div>
     <div class="about">
+      <img class="duo" src="img/hosts-together.webp" alt="DJ Dreamer 524 and Prince Hakeem" width="1000" height="1250" loading="lazy">
       <div class="big">Two cousins. One mic each. Zero filter.</div>
       <p>The LXG Podcast is part of the League of Extraordinary Gentlemen: a podcast, an apparel line and the parties to go with it. Every week it's the gadgets worth knowing, the fits worth wearing, and the conversations the culture should be having.</p>
     </div>
@@ -174,7 +176,7 @@ footer{border-top:4px solid var(--gold)}
 {
   // Swap these when ready: YouTube link for the latest episode, and photo files for each host.
   const YT_URL = 'https://www.youtube.com/playlist?list=PLh8YqQ9d83mRDLzF7_xEYFgNO3B9IgTTY';
-  const PHOTOS = {cam1:'',cam2:'',ph1:'',ph2:''};
+  const PHOTOS = {cam1:'img/host-a.webp',cam2:'img/host-b.webp',ph1:'img/host-a.webp',ph2:'img/host-b.webp'};
 
   ['watch1','watch2','watch3'].forEach(id=>{const a=document.getElementById(id);if(a)a.href=YT_URL;});
 
