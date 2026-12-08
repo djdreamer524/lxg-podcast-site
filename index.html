@@ -1,3 +1,10 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="The LXG Podcast: DJ Dreamer 524 and Prince Hakeem on hip-hop, tech, fashion and the culture.">
+<link rel="icon" href="img/lxg-mark.webp">
 <title>LXG Podcast</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,6 +18,8 @@
    LAYOUT laptop: title strip on top, big screen left, episode details right; phone: title, screen, details, stacked */
 :root{color-scheme:dark;--bg:#0a0a0a;--ink:#f4efe4;--mute:#a9a192;--gold:#d6a943;--gold2:#f3d27a;--red:#b3202a;--line:#2a2620;--panel:#141210}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+img{max-width:100%}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;margin:0;overflow-x:clip}
 a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto}
@@ -69,7 +78,7 @@ h3{font:900 clamp(24px,2.8vw,34px)/1.1 Cinzel,Georgia,serif;color:var(--gold2);m
 .host div.t{padding:16px 18px}
 .host b{font:900 21px Cinzel,Georgia,serif;letter-spacing:.02em;text-transform:uppercase;display:block}
 .host span{color:var(--mute);font-size:15px}
-.ig{display:inline-block;margin-top:10px;color:var(--gold);font-weight:800;text-decoration:none;border-bottom:1px solid currentColor}
+.ig{display:table;margin-top:10px;color:var(--gold);font-weight:800;text-decoration:none;border-bottom:1px solid currentColor}
 .ig:hover{color:var(--gold2)}
 .about{display:flex;flex-direction:column;justify-content:center;gap:16px}
 .about p{margin:0;font-size:17px}
@@ -83,6 +92,8 @@ footer{border-top:4px solid var(--gold)}
 @media(max-width:420px){.hosts{grid-template-columns:minmax(0,1fr)}}
 </style>
 
+</head>
+<body>
 <nav class="band wrap">
   <a class="mark" href="#top"><img src="img/lxg-mark.webp" alt="LXG" width="96" height="35"><b>THE LXG PODCAST</b></a>
   <div class="links"><a href="#latest">Latest</a><a href="#inside">This week</a><a href="#hosts">Hosts</a><a href="#follow">Follow</a></div>
@@ -190,16 +201,16 @@ footer{border-top:4px solid var(--gold)}
       const f=document.createElement('iframe');
       f.src='https://www.youtube-nocookie.com/embed/'+id+'?rel=0&modestbranding=1';
       f.title=String(v.title||'Latest episode');f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';f.allowFullscreen=true;
-      f.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0';
+      f.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0;background:#000';
       box.appendChild(f);scr.replaceWith(box);}
     const title=String(v.title||'');
-    if(title){const t=title.replace(/^\s*(the\s+)?lxg\s+podcast\s*[|:\-–]\s*/i,'');document.getElementById('epTitle').textContent=t;}
+    if(title){const t=title.replace(/^\s*(the\s+)?lxg\s+podcast\s*[|:\-–]\s*/i,'').replace(/^\s*ep(isode)?\.?\s*#?\s*\d+\s*[|:\-–]\s*/i,'')||title;document.getElementById('epTitle').textContent=t;}
     const n=(title.match(/ep(?:isode)?\.?\s*#?\s*(\d+)/i)||[])[1];
     const no=document.getElementById('epNo');if(no){if(n)no.textContent='EP.'+n;else no.hidden=true;}
     const d=new Date(v.published);
     if(!isNaN(d)){document.getElementById('epDate').textContent=d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});document.getElementById('epDateLbl').textContent='Released';}
     document.getElementById('epRun').hidden=true;
-    const desc=String(v.description||'').split(/\n\s*\n/)[0].trim();
+    const paras=String(v.description||'').split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);let desc='';for(const x of paras){if(desc&&(desc+' '+x).length>340)break;desc=desc?desc+' '+x:x;}
     if(desc)document.getElementById('epDesc').textContent=desc.length>320?desc.slice(0,317).trimEnd()+'…':desc;
     // The segment breakdown below is written for Episode 27; hide it once a newer episode is up.
     if(n&&n!=='27'){const ins=document.getElementById('inside');if(ins)ins.hidden=true;
@@ -208,3 +219,5 @@ footer{border-top:4px solid var(--gold)}
   fetch('latest.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&!v.error)apply(v);}).catch(()=>{});
 }
 </script>
+</body>
+</html>
