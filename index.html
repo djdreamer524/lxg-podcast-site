@@ -1,0 +1,210 @@
+<title>LXG Podcast</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a show's home on the web, loud but clean
+   IDEA a late-night NYC broadcast: the latest episode is "on air" like a screen in a shop window
+   PICTURE the episode's two-host split screen, drawn large with an ON AIR bar and play button
+   COLOUR black ground, LXG gold, white, deep red for live/accent
+   TYPE Cinzel (matches the gold LXG logo) + Archivo text
+   LAYOUT laptop: title strip on top, big screen left, episode details right; phone: title, screen, details, stacked */
+:root{color-scheme:dark;--bg:#0a0a0a;--ink:#f4efe4;--mute:#a9a192;--gold:#d6a943;--gold2:#f3d27a;--red:#b3202a;--line:#2a2620;--panel:#141210}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;margin:0;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+nav.band{padding-block:14px;padding-top:calc(env(safe-area-inset-top,0px) + 14px)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:calc(env(safe-area-inset-top,0px) + 18px);padding-bottom:18px;border-bottom:1px solid var(--line)}
+.mark{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mark img{height:34px;width:auto;display:block}
+.mark b{font:900 17px Cinzel,Georgia,serif;letter-spacing:.06em;color:var(--gold2)}
+nav .links{display:flex;gap:18px;flex-wrap:wrap;font-weight:600;font-size:15px}
+nav .links a{text-decoration:none;color:var(--mute)}
+nav .links a:hover{color:var(--gold2)}
+.hero{padding-top:clamp(20px,3vw,36px)}
+h1{margin:0;line-height:0}
+.logo{width:clamp(170px,22vw,280px);height:auto;filter:drop-shadow(0 6px 24px rgba(214,169,67,.18))}
+.tag{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:clamp(20px,3vw,36px)}
+.tag p{margin:0;max-width:34ch;color:var(--ink);font-size:clamp(17px,1.6vw,21px);line-height:1.45}
+.main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.screen{position:relative;aspect-ratio:16/9;align-self:start;width:100%;border:2px solid var(--gold);background:#000;overflow:hidden;display:block;text-decoration:none}
+.split{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--gold)}
+.cam{position:relative;background:radial-gradient(circle at 50% 38%,#2b241a 0,#0d0b09 70%);overflow:hidden}
+.cam img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cam svg{position:absolute;inset:0;width:100%;height:100%}
+.cam .name{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.72);padding:4px 10px;font-weight:800;font-size:13px;letter-spacing:.03em;border-left:3px solid var(--gold)}
+.onair{position:absolute;top:12px;left:12px;display:flex;align-items:center;gap:8px;background:var(--red);color:#fff;font:800 13px Archivo,system-ui,sans-serif;letter-spacing:.08em;padding:5px 12px}
+.onair i{width:9px;height:9px;border-radius:50%;background:#fff;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.onair i{animation:none}}
+.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(64px,9vw,96px);height:clamp(64px,9vw,96px);border-radius:50%;background:var(--gold);display:grid;place-items:center;box-shadow:0 0 0 8px rgba(214,169,67,.25);transition:transform .15s}
+.screen:hover .play{transform:translate(-50%,-50%) scale(1.07)}
+.play svg{width:38%;height:38%;margin-left:8%}
+.epno{position:absolute;right:12px;top:10px;font:900 clamp(26px,3.6vw,44px)/1 Cinzel,Georgia,serif;color:var(--gold2);text-shadow:0 2px 0 #000}
+.info{display:flex;flex-direction:column;gap:18px;border-top:4px solid var(--gold);padding-top:18px}
+.kicker{color:var(--gold);font-weight:800;font-size:15px}
+h2{font:900 clamp(28px,3.1vw,40px)/1.1 Cinzel,Georgia,serif;margin:0;text-transform:uppercase;letter-spacing:.005em}
+.facts{display:flex;gap:22px;flex-wrap:wrap;color:var(--mute);font-size:15px}
+.facts b{color:var(--ink);display:block;font-size:20px;white-space:nowrap}
+.info p{margin:0}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:auto}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;font-weight:800;text-decoration:none;border:2px solid var(--gold)}
+.btn.solid{background:var(--gold);color:#0a0a0a}
+.btn:hover{background:var(--gold2);color:#0a0a0a;border-color:var(--gold2)}
+.btn svg{width:20px;height:20px}
+.inside{background:var(--panel);border-block:1px solid var(--line);margin-top:clamp(36px,5vw,72px)}
+h3{font:900 clamp(24px,2.8vw,34px)/1.1 Cinzel,Georgia,serif;color:var(--gold2);margin:0 0 22px;text-transform:uppercase}
+.segs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--line);border:2px solid var(--line)}
+.seg{background:var(--bg);padding:22px}
+.seg h4{margin:0 0 4px;font:900 19px Cinzel,Georgia,serif;color:var(--gold);letter-spacing:.02em;text-transform:uppercase}
+.seg .sub{color:var(--mute);font-size:14px;margin:0 0 14px}
+.seg ul{margin:0;padding:0;list-style:none}
+.seg li{padding:9px 0;border-top:1px solid var(--line);font-weight:600}
+.hosts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr);gap:clamp(16px,2.5vw,32px);align-items:stretch}
+.host{border:2px solid var(--line);background:var(--panel);display:flex;flex-direction:column}
+.host .ph{aspect-ratio:4/5;position:relative;background:radial-gradient(circle at 50% 35%,#2b241a 0,#0d0b09 72%);overflow:hidden}
+.host .ph svg,.host .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.host div.t{padding:16px 18px}
+.host b{font:900 21px Cinzel,Georgia,serif;letter-spacing:.02em;text-transform:uppercase;display:block}
+.host span{color:var(--mute);font-size:15px}
+.ig{display:inline-block;margin-top:10px;color:var(--gold);font-weight:800;text-decoration:none;border-bottom:1px solid currentColor}
+.ig:hover{color:var(--gold2)}
+.about{display:flex;flex-direction:column;justify-content:center;gap:16px}
+.about p{margin:0;font-size:17px}
+.about .big{font:900 clamp(24px,2.6vw,32px)/1.15 Cinzel,Georgia,serif;text-transform:uppercase;color:var(--gold2)}
+footer{border-top:4px solid var(--gold)}
+.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+.foot .big{font:900 clamp(26px,3.6vw,46px)/1.1 Cinzel,Georgia,serif;text-transform:uppercase}
+.foot small{display:block;color:var(--mute);margin-top:18px;font-size:13px}
+@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}.hosts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.about{grid-column:1/-1}}
+@media(max-width:700px){.segs{grid-template-columns:minmax(0,1fr)}nav .links{display:none}}
+@media(max-width:420px){.hosts{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<nav class="band wrap">
+  <a class="mark" href="#top"><img src="img/lxg-mark.webp" alt="LXG" width="96" height="35"><b>THE LXG PODCAST</b></a>
+  <div class="links"><a href="#latest">Latest</a><a href="#inside">This week</a><a href="#hosts">Hosts</a><a href="#follow">Follow</a></div>
+</nav>
+
+<header class="band hero wrap" id="top">
+  <div class="tag">
+    <h1><img class="logo" src="img/lxg-logo.webp" alt="LXG: The League of Extraordinary Gentlemen Podcast" width="1200" height="746"></h1>
+    <p>DJ Dreamer 524 and Prince Hakeem on hip-hop, tech, fashion and the culture. New episodes most weekends.</p>
+  </div>
+
+  <section class="main" id="latest">
+    <a class="screen" id="watch1" href="#" aria-label="Watch Episode 27 on YouTube">
+      <div class="split">
+        <div class="cam" id="cam1"><span class="name">DJ DREAMER 524</span></div>
+        <div class="cam" id="cam2"><span class="name">PRINCE HAKEEM</span></div>
+      </div>
+      <span class="onair"><i></i>NEW EPISODE</span>
+      <span class="epno" id="epNo">EP.27</span>
+      <span class="play"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z" fill="#0a0a0a"/></svg></span>
+    </a>
+
+    <div class="info">
+      <div class="kicker">Latest episode</div>
+      <h2 id="epTitle">Episode 27:<br>Pushing Positivity</h2>
+      <div class="facts">
+        <div><b id="epDate">Dec 5, 2026</b><span id="epDateLbl">Recorded</span></div>
+        <div id="epRun"><b>1 hr 8 min</b>Run time</div>
+        <div><b>2 hosts</b>No filter</div>
+      </div>
+      <p id="epDesc">Speak life, not death. The guys get into the loss of respect in the new generation, senseless violence then vs. now, Tupac, and why Brooklyn needs the Empire Skating Rink back. Plus Jordans, Supreme and a 900-horsepower Lambo.</p>
+      <div class="btns">
+        <a class="btn solid" id="watch2" href="#"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z" fill="currentColor"/></svg>Watch on YouTube</a>
+        <a class="btn" href="#inside">What's inside</a>
+      </div>
+    </div>
+  </section>
+</header>
+
+<section class="band inside" id="inside">
+  <div class="wrap">
+    <h3>Inside Episode 27</h3>
+    <div class="segs">
+      <div class="seg"><h4>The Fashion Statement</h4><p class="sub">Kicks, drops and streetwear</p>
+        <ul><li>Prince Hakeem reviews the Jordan 5s and Space Jam 11s</li><li>Supreme's Virgil Abloh box logo, and the iron-on backlash</li><li>Westside Gunn drops Red Scorpions</li></ul></div>
+      <div class="seg"><h4>The Tech Report</h4><p class="sub">Gadgets and machines</p>
+        <ul><li>Muse Charm, the new AI wearable</li><li>Lamborghini Temerario Spider: 900 HP</li><li>BMW's new design: love it or hate it?</li></ul></div>
+      <div class="seg"><h4>The Main Discussion</h4><p class="sub">Culture, community, real talk</p>
+        <ul><li>Tupac: raw vulnerability vs. recklessness</li><li>The new generation and respect</li><li>Parents charged for their kids' crimes</li><li>Bring back Empire Skating Rink to Brooklyn</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band wrap" id="hosts">
+  <h3>The Hosts</h3>
+  <div class="hosts">
+    <div class="host"><div class="ph" id="ph1"></div><div class="t"><b>DJ Dreamer 524</b><span>Host. DJ, creator, runs the Tech Report.</span><a class="ig" href="https://www.instagram.com/djdreamer524/">@djdreamer524</a></div></div>
+    <div class="host"><div class="ph" id="ph2"></div><div class="t"><b>Prince Hakeem</b><span>Host. Runs The Fashion Statement, sneakers and all.</span><a class="ig" href="https://www.instagram.com/phresh214/">@phresh214</a></div></div>
+    <div class="about">
+      <div class="big">Two cousins. One mic each. Zero filter.</div>
+      <p>The LXG Podcast is part of the League of Extraordinary Gentlemen: a podcast, an apparel line and the parties to go with it. Every week it's the gadgets worth knowing, the fits worth wearing, and the conversations the culture should be having.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="band" id="follow">
+  <div class="wrap foot">
+    <div class="big">Tap in every week.</div>
+    <div class="btns">
+      <a class="btn solid" id="watch3" href="#"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z" fill="currentColor"/></svg>Subscribe on YouTube</a>
+      <a class="btn" href="https://www.instagram.com/lxgpodcast/">Instagram @lxgpodcast</a>
+    </div>
+  </div>
+  <div class="wrap"><small>© 2026 The League of Extraordinary Gentlemen Podcast · lxgpodcast.com</small></div>
+</footer>
+
+<script>
+{
+  // Swap these when ready: YouTube link for the latest episode, and photo files for each host.
+  const YT_URL = 'https://www.youtube.com/playlist?list=PLh8YqQ9d83mRDLzF7_xEYFgNO3B9IgTTY';
+  const PHOTOS = {cam1:'',cam2:'',ph1:'',ph2:''};
+
+  ['watch1','watch2','watch3'].forEach(id=>{const a=document.getElementById(id);if(a)a.href=YT_URL;});
+
+  // Gold silhouette shown until a real photo is set
+  const sil=(mono)=>`<svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <circle cx="100" cy="78" r="34" fill="#2e2619"/>
+    <path d="M38 200c4-46 30-74 62-74s58 28 62 74z" fill="#2e2619"/>
+    <rect x="128" y="118" width="16" height="40" rx="8" fill="#d6a943"/><rect x="134" y="156" width="4" height="30" fill="#8a6c2a"/>
+    <text x="100" y="86" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-weight="900" font-size="26" fill="#d6a943">${mono}</text></svg>`;
+  const fill=(id,mono)=>{const el=document.getElementById(id);if(!el)return;
+    if(PHOTOS[id]){const img=new Image();img.alt='';img.src=PHOTOS[id];el.prepend(img);}
+    else el.insertAdjacentHTML('afterbegin',sil(mono));};
+  fill('cam1','DJ');fill('cam2','PH');fill('ph1','DJ');fill('ph2','PH');
+
+  // Auto-update: latest.json is refreshed every hour by a GitHub Action with the newest video in the playlist.
+  // If it can't be reached (e.g. in a preview), the Episode 27 details above stay as they are.
+  const PL='PLh8YqQ9d83mRDLzF7_xEYFgNO3B9IgTTY';
+  const apply=v=>{
+    const id=String(v.id||'');if(!/^[\w-]{11}$/.test(id))return;
+    const watch='https://www.youtube.com/watch?v='+id+'&list='+PL;
+    ['watch2'].forEach(k=>{const a=document.getElementById(k);if(a)a.href=watch;});
+    const scr=document.getElementById('watch1');
+    if(scr){const box=document.createElement('div');box.className='screen';
+      const f=document.createElement('iframe');
+      f.src='https://www.youtube-nocookie.com/embed/'+id+'?rel=0&modestbranding=1';
+      f.title=String(v.title||'Latest episode');f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';f.allowFullscreen=true;
+      f.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0';
+      box.appendChild(f);scr.replaceWith(box);}
+    const title=String(v.title||'');
+    if(title){const t=title.replace(/^\s*(the\s+)?lxg\s+podcast\s*[|:\-–]\s*/i,'');document.getElementById('epTitle').textContent=t;}
+    const n=(title.match(/ep(?:isode)?\.?\s*#?\s*(\d+)/i)||[])[1];
+    const no=document.getElementById('epNo');if(no){if(n)no.textContent='EP.'+n;else no.hidden=true;}
+    const d=new Date(v.published);
+    if(!isNaN(d)){document.getElementById('epDate').textContent=d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});document.getElementById('epDateLbl').textContent='Released';}
+    document.getElementById('epRun').hidden=true;
+    const desc=String(v.description||'').split(/\n\s*\n/)[0].trim();
+    if(desc)document.getElementById('epDesc').textContent=desc.length>320?desc.slice(0,317).trimEnd()+'…':desc;
+    // The segment breakdown below is written for Episode 27; hide it once a newer episode is up.
+    if(n&&n!=='27'){const ins=document.getElementById('inside');if(ins)ins.hidden=true;
+      document.querySelectorAll('a[href="#inside"]').forEach(a=>a.hidden=true);}
+  };
+  fetch('latest.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&!v.error)apply(v);}).catch(()=>{});
+}
+</script>
