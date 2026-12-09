@@ -225,8 +225,8 @@ footer{border-top:4px solid var(--gold)}
     const d=new Date(v.published);
     if(!isNaN(d)){document.getElementById('epDate').textContent=d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});document.getElementById('epDateLbl').textContent='Released';}
     document.getElementById('epRun').hidden=true;
-    const paras=String(v.description||'').split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);let desc='';for(const x of paras){if(desc&&(desc+' '+x).length>340)break;desc=desc?desc+' '+x:x;}
-    if(desc)document.getElementById('epDesc').textContent=desc.length>320?desc.slice(0,317).trimEnd()+'…':desc;
+    const MAX=450;const paras=String(v.description||'').split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);let desc='';for(const x of paras){const next=desc?desc+' '+x:x;if(next.length<=MAX){desc=next;continue;}const cut=next.slice(0,MAX-1);const sp=cut.lastIndexOf(' ');desc=(sp>desc.length?cut.slice(0,sp):cut).replace(/[\s,;:.\-–]+$/,'')+'…';break;}
+    if(desc)document.getElementById('epDesc').textContent=desc;
     // The segment breakdown below is written for Episode 27; hide it once a newer episode is up.
     if(n&&n!=='27'){const ins=document.getElementById('inside');if(ins)ins.hidden=true;
       document.querySelectorAll('a[href="#inside"]').forEach(a=>a.hidden=true);}
