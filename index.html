@@ -219,7 +219,7 @@ footer{border-top:4px solid var(--gold)}
       f.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0;background:#000';
       box.appendChild(f);scr.replaceWith(box);}
     const title=String(v.title||'');
-    if(title){const t=title.replace(/^\s*(the\s+)?lxg\s+podcast\s*[|:\-–]\s*/i,'').replace(/^\s*ep(isode)?\.?\s*#?\s*\d+\s*[|:\-–]\s*/i,'')||title;document.getElementById('epTitle').textContent=t;}
+    if(title){const t=title.replace(/^\s*(the\s+)?lxg\s+podcast\s*[|:\-–]\s*/i,'').replace(/^\s*ep(isode)?\.?\s*#?\s*\d+\s*[|:\-–]?\s*/i,'').replace(/^["“”']+|["“”']+$/g,'').trim()||title;document.getElementById('epTitle').textContent=t;}
     const n=(title.match(/ep(?:isode)?\.?\s*#?\s*(\d+)/i)||[])[1];
     const no=document.getElementById('epNo');if(no){if(n)no.textContent='EP.'+n;else no.hidden=true;}
     const d=new Date(v.published);
